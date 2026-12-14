@@ -1,0 +1,8 @@
+node_modules/
+.env
+# runtime data written by the server
+data/history.json
+data/*.tmp
+# uploaded files (from the Final Project on)
+uploads/
+.DS_Store
