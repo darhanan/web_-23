@@ -1,0 +1,20 @@
+{
+  "name": "wt2-3-tynyshtyk",
+  "version": "1.0.0",
+  "description": "WT (B) 1208 · A1 · Variant 3 Gym and Fitness Class Booking: Karvonen heart-rate zone calculator on plain Node.js",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "Darkhan Tynyshtyk (252650, SE-2523)",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {}
+}
