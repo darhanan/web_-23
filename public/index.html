@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heart-rate training zones · PulseGym</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  {{{header}}}
+  <main class="container">
+    <h1>Heart-rate training zones</h1>
+    <p class="lead">Find your five training zones with the Karvonen formula, so you know how hard to work in every class.</p>
+
+    {{{errorSummary}}}
+
+    <form class="card form" method="post" action="/calculate">
+      <div class="field">
+        <label for="age">Age <span class="hint">(years, {{ageMin}}–{{ageMax}})</span></label>
+        <input id="age" name="age" type="number" inputmode="numeric"
+               required min="{{ageMin}}" max="{{ageMax}}" step="1"
+               value="{{age}}" aria-invalid="{{ageInvalid}}" aria-describedby="age-error">
+        <p class="field-error" id="age-error">{{ageError}}</p>
+      </div>
+
+      <div class="field">
+        <label for="restingHr">Resting heart rate <span class="hint">(bpm, {{restingHrMin}}–{{restingHrMax}})</span></label>
+        <input id="restingHr" name="restingHr" type="number" inputmode="numeric"
+               required min="{{restingHrMin}}" max="{{restingHrMax}}" step="1"
+               value="{{restingHr}}" aria-invalid="{{restingHrInvalid}}" aria-describedby="restingHr-error restingHr-help">
+        <p class="help" id="restingHr-help">Measure it in the morning, before you get up.</p>
+        <p class="field-error" id="restingHr-error">{{restingHrError}}</p>
+      </div>
+
+      <div class="field">
+        <label for="currentHr">Current heart rate <span class="hint">(optional, bpm, {{currentHrMin}}–{{currentHrMax}})</span></label>
+        <input id="currentHr" name="currentHr" type="number" inputmode="numeric"
+               min="{{currentHrMin}}" max="{{currentHrMax}}" step="1"
+               value="{{currentHr}}" aria-invalid="{{currentHrInvalid}}" aria-describedby="currentHr-error currentHr-help">
+        <p class="help" id="currentHr-help">Add it to see which zone you are training in right now.</p>
+        <p class="field-error" id="currentHr-error">{{currentHrError}}</p>
+      </div>
+
+      <button class="button" type="submit">Calculate zones</button>
+    </form>
+
+    <section class="card formula">
+      <h2>How it works</h2>
+      <p><strong>Max HR</strong> = 220 − age · <strong>Zone HR</strong> = (max HR − resting HR) × intensity + resting HR</p>
+      <ul class="zone-legend">
+        <li><span class="badge zone-warm-up">Zone 1 · Warm-up</span> 50–60%</li>
+        <li><span class="badge zone-fat-burn">Zone 2 · Fat burn</span> 60–70%</li>
+        <li><span class="badge zone-aerobic">Zone 3 · Aerobic</span> 70–80%</li>
+        <li><span class="badge zone-anaerobic">Zone 4 · Anaerobic</span> 80–90%</li>
+        <li><span class="badge zone-maximum">Zone 5 · Maximum</span> 90–100%</li>
+      </ul>
+    </section>
+  </main>
+  {{{footer}}}
+</body>
+</html>
