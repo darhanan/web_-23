@@ -1,0 +1,70 @@
+<%- include('../partials/header', { title: 'Classes', active: '/classes' }) %>
+<% const sortLabels = { startsAt: 'Start time', title: 'Title', durationMin: 'Duration', capacity: 'Capacity' }; %>
+<% if (message) { %><p class="notice" role="status"><%= message %></p><% } %>
+
+<div class="page-head">
+  <h1>Classes</h1>
+  <a class="button" href="/classes/new">Add a class</a>
+</div>
+
+<form class="card filters" method="get" action="/classes">
+  <div class="field">
+    <label for="q">Search</label>
+    <input id="q" name="q" type="search" maxlength="100" placeholder="Title, trainer or description" value="<%= filters.q %>">
+  </div>
+  <div class="field">
+    <label for="type">Type</label>
+    <select id="type" name="type">
+      <option value="">All types</option>
+      <% for (const type of classSchema.type.values) { %>
+        <option value="<%= type %>" <% if (filters.type === type) { %>selected<% } %>><%= type %></option>
+      <% } %>
+    </select>
+  </div>
+  <div class="field">
+    <label for="sort">Sort by</label>
+    <select id="sort" name="sort">
+      <% for (const field of sortFields) { %>
+        <option value="<%= field %>" <% if (filters.sort === field) { %>selected<% } %>><%= sortLabels[field] %></option>
+      <% } %>
+    </select>
+  </div>
+  <div class="field">
+    <label for="order">Order</label>
+    <select id="order" name="order">
+      <option value="asc">Ascending</option>
+      <option value="desc" <% if (filters.order === 'desc') { %>selected<% } %>>Descending</option>
+    </select>
+  </div>
+  <% if (filters.limit) { %><input type="hidden" name="limit" value="<%= filters.limit %>"><% } %>
+  <div class="filter-actions">
+    <button class="button" type="submit">Apply</button>
+    <a class="button secondary" href="/classes">Reset</a>
+  </div>
+</form>
+
+<p class="muted"><%= total === 1 ? '1 class found' : `${total} classes found` %></p>
+
+<% if (total === 0) { %>
+  <section class="card"><p>No class matches these filters. Change the search or reset the filters.</p></section>
+<% } else { %>
+  <ul class="class-list">
+    <% for (const item of items) { %>
+      <li class="card">
+        <h2><a href="/classes/<%= item.id %>"><%= item.title %></a></h2>
+        <p><span class="badge type"><%= item.type %></span> <span class="badge level"><%= item.level %></span></p>
+        <p><%= formatDateTime(item.startsAt) %> · <%= item.durationMin %> min</p>
+        <p class="muted"><%= item.trainer %> · <%= item.capacity === 1 ? '1 place' : `${item.capacity} places` %></p>
+      </li>
+    <% } %>
+  </ul>
+<% } %>
+
+<% if (pages > 1) { %>
+  <nav class="pager" aria-label="Pages">
+    <% if (page > 1) { %><a class="button secondary" rel="prev" href="<%= pageUrl(page - 1) %>">Previous</a><% } %>
+    <span>Page <%= page %> of <%= pages %></span>
+    <% if (page < pages) { %><a class="button secondary" rel="next" href="<%= pageUrl(page + 1) %>">Next</a><% } %>
+  </nav>
+<% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: 'About', active: '/about' }) %>
+<h1>About this project</h1>
+<section class="card">
+  <dl class="facts">
+    <div><dt>Student</dt><dd><%= student.fullName %></dd></div>
+    <div><dt>Student ID</dt><dd><%= student.studentId %></dd></div>
+    <div><dt>Group</dt><dd><%= student.group %></dd></div>
+    <div><dt>Variant</dt><dd><%= student.variant %></dd></div>
+    <div><dt>Domain</dt><dd><%= student.domain %></dd></div>
+  </dl>
+</section>
+<section class="card">
+  <h2>What it does</h2>
+  <p>An Express 5 application with the MVC pattern. Pages are rendered on the server with EJS, and the classes are stored in a JSON file. The heart-rate calculator comes from Assignment 1.</p>
+</section>
+<%- include('partials/footer') %>
