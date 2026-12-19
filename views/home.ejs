@@ -1,0 +1,29 @@
+<%- include('partials/header', { title: 'Home' }) %>
+<h1>PulseGym: fitness classes</h1>
+<p class="lead">A small gym publishes its timetable here. Every class has a type, a level, a trainer, a start time and a number of places.</p>
+
+<div class="cards">
+  <section class="card">
+    <h2>Classes</h2>
+    <p>Search the timetable, filter it by type, and add or change classes.</p>
+    <p class="actions">
+      <a class="button" href="/classes">Open the list</a>
+      <a class="button secondary" href="/classes/new">Add a class</a>
+    </p>
+  </section>
+  <section class="card">
+    <h2>Heart-rate zones</h2>
+    <p>Find your five training zones before you choose the level of a class.</p>
+    <p class="actions"><a class="button secondary" href="/calculator">Open the calculator</a></p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>JSON endpoints</h2>
+  <ul>
+    <li><a href="/api/classes">/api/classes</a></li>
+    <li><a href="/api/classes?type=yoga&amp;sort=title&amp;order=desc">/api/classes?type=yoga&amp;sort=title&amp;order=desc</a></li>
+    <li><a href="/api/calculate?age=20&amp;restingHr=60">/api/calculate?age=20&amp;restingHr=60</a></li>
+  </ul>
+</section>
+<%- include('partials/footer') %>
