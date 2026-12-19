@@ -1,0 +1,27 @@
+<%
+  // One labelled input. The browser limits are read from the server schema.
+  const rule = classSchema[name];
+  const value = values[name] ?? '';
+  const error = errors[name];
+  const hintText = [locals.hint, rule.type === 'integer' ? `${rule.min}–${rule.max}` : ''].filter(Boolean).join(', ');
+%>
+<div class="field">
+  <label for="<%= name %>"><%= rule.label %><% if (hintText) { %> <span class="hint">(<%= hintText %>)</span><% } %></label>
+  <% if (rule.type === 'enum') { %>
+    <select id="<%= name %>" name="<%= name %>" aria-invalid="<%= Boolean(error) %>" aria-describedby="<%= name %>-error" <% if (rule.required) { %>required<% } %>>
+      <option value="">Choose…</option>
+      <% for (const option of rule.values) { %>
+        <option value="<%= option %>" <% if (option === value) { %>selected<% } %>><%= option %></option>
+      <% } %>
+    </select>
+  <% } else if (locals.multiline) { %>
+    <textarea id="<%= name %>" name="<%= name %>" rows="4" maxlength="<%= rule.max %>" aria-invalid="<%= Boolean(error) %>" aria-describedby="<%= name %>-error"><%= value %></textarea>
+  <% } else { %>
+    <input id="<%= name %>" name="<%= name %>" value="<%= value %>" aria-invalid="<%= Boolean(error) %>" aria-describedby="<%= name %>-error"
+      <% if (rule.required) { %>required<% } %>
+      <% if (rule.type === 'integer') { %>type="number" step="1" min="<%= rule.min %>" max="<%= rule.max %>"
+      <% } else if (rule.type === 'date') { %>type="datetime-local"
+      <% } else { %>type="text" minlength="<%= rule.min %>" maxlength="<%= rule.max %>"<% } %>>
+  <% } %>
+  <p class="field-error" id="<%= name %>-error"><%= error %></p>
+</div>

@@ -1,0 +1,53 @@
+<%- include('partials/header', { title: 'Heart-rate training zones', active: '/calculator' }) %>
+<%
+  const fields = [
+    { name: 'age', required: true },
+    { name: 'restingHr', required: true, help: 'Measure it in the morning, before you get up.' },
+    { name: 'currentHr', help: 'Optional. Shows which zone you are in right now.' },
+  ];
+  const current = locals.result?.currentZone;
+%>
+<h1>Heart-rate training zones</h1>
+<p class="lead">Find your five training zones with the Karvonen formula, so you know how hard to work in every class.</p>
+<%- include('partials/error-summary') %>
+
+<form class="card form" method="get" action="/calculator">
+  <% for (const { name, required, help } of fields) { %>
+    <% const limit = calculatorLimits[name]; %>
+    <div class="field">
+      <label for="<%= name %>"><%= limit.label %> <span class="hint">(<%= limit.unit %>, <%= limit.min %>–<%= limit.max %>)</span></label>
+      <input id="<%= name %>" name="<%= name %>" type="number" step="1" min="<%= limit.min %>" max="<%= limit.max %>"
+        <% if (required) { %>required<% } %> value="<%= values[name] %>"
+        aria-invalid="<%= Boolean(errors[name]) %>" aria-describedby="<%= name %>-error">
+      <% if (help) { %><p class="help"><%= help %></p><% } %>
+      <p class="field-error" id="<%= name %>-error"><%= errors[name] %></p>
+    </div>
+  <% } %>
+  <button class="button" type="submit">Calculate zones</button>
+</form>
+
+<% if (locals.result) { %>
+  <section class="card" id="result">
+    <h2>Your zones</h2>
+    <dl class="facts">
+      <div><dt>Max heart rate (220 − age)</dt><dd><%= result.maxHr %> bpm</dd></div>
+      <div><dt>Heart-rate reserve</dt><dd><%= result.heartRateReserve %> bpm</dd></div>
+    </dl>
+    <% if (current) { %>
+      <p class="big"><%= values.currentHr %> bpm <span class="badge zone-<%= current.name %>"><%= current.label %></span></p>
+    <% } %>
+    <table class="zones">
+      <thead><tr><th>Zone</th><th>Intensity</th><th>Heart rate</th></tr></thead>
+      <tbody>
+        <% for (const z of result.zones) { %>
+          <tr <% if (current?.zone === z.zone) { %>class="is-current"<% } %>>
+            <td data-label="Zone"><span class="badge zone-<%= z.name %>"><%= z.zone %> · <%= z.label %></span></td>
+            <td data-label="Intensity"><%= z.intensity %></td>
+            <td data-label="Heart rate"><%= z.minBpm %>–<%= z.maxBpm %> bpm</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </section>
+<% } %>
+<%- include('partials/footer') %>

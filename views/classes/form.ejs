@@ -1,0 +1,31 @@
+<%
+  // Used four times: new, edit, and both of them again after a failed POST.
+  // `mode` comes from formView, `item` from loadItem (edit only).
+  const isEdit = mode === 'edit';
+  const title = isEdit ? 'Edit class' : 'Add a class';
+  const backUrl = isEdit ? `/classes/${item.id}` : '/classes';
+%>
+<%- include('../partials/header', { title, active: '/classes' }) %>
+<h1><%= title %></h1>
+<%- include('../partials/error-summary') %>
+
+<form class="card form" method="post" action="<%= backUrl %>">
+  <%- include('field', { name: 'title' }) %>
+  <div class="field-row">
+    <%- include('field', { name: 'type' }) %>
+    <%- include('field', { name: 'level' }) %>
+  </div>
+  <%- include('field', { name: 'trainer' }) %>
+  <%- include('field', { name: 'startsAt', hint: 'Astana time, in the future' }) %>
+  <div class="field-row">
+    <%- include('field', { name: 'durationMin', hint: 'minutes' }) %>
+    <%- include('field', { name: 'capacity', hint: 'places' }) %>
+  </div>
+  <%- include('field', { name: 'description', hint: 'optional', multiline: true }) %>
+
+  <div class="actions">
+    <button class="button" type="submit"><%= isEdit ? 'Save changes' : 'Create class' %></button>
+    <a class="button secondary" href="<%= backUrl %>">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

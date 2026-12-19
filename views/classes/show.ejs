@@ -1,0 +1,25 @@
+<%- include('../partials/header', { title: item.title, active: '/classes' }) %>
+<% if (message) { %><p class="notice" role="status"><%= message %></p><% } %>
+
+<h1><%= item.title %></h1>
+<p><span class="badge type"><%= item.type %></span> <span class="badge level"><%= item.level %></span></p>
+
+<section class="card">
+  <dl class="facts">
+    <div><dt>Starts</dt><dd><%= formatDateTime(item.startsAt) %></dd></div>
+    <div><dt>Duration</dt><dd><%= item.durationMin %> min</dd></div>
+    <div><dt>Trainer</dt><dd><%= item.trainer %></dd></div>
+    <div><dt>Capacity</dt><dd><%= item.capacity === 1 ? '1 place' : `${item.capacity} places` %></dd></div>
+  </dl>
+  <% if (item.description) { %><p class="description"><%= item.description %></p><% } %>
+  <p class="muted small">Added <%= formatDateTime(item.createdAt) %> · Changed <%= formatDateTime(item.updatedAt) %></p>
+</section>
+
+<div class="actions">
+  <a class="button" href="/classes/<%= item.id %>/edit">Edit</a>
+  <form method="post" action="/classes/<%= item.id %>/delete" data-confirm="Delete this class? This cannot be undone.">
+    <button class="button secondary" type="submit">Delete</button>
+  </form>
+  <a class="button secondary" href="/classes">Back to the list</a>
+</div>
+<%- include('../partials/footer') %>
